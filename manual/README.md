@@ -43,6 +43,6 @@ The callout text is set in LaTeX and points to the generated anchors, so a re-re
 
 ## Replacing the screenshots
 
-Replace the files in `render/schermen/` and run `make schermen`. The current ones show GUI 1.10.1 on Linux, connected to the emulated programmer of `../gui/tests/support` (the port name `COM4` was filled in by hand). After replacing `hoofdvenster.png`, check the callout coordinates at the top of `hoofdstukken/06-gebruik.tex`.
+Replace the files in `render/schermen/` and run `make schermen`. The current ones show GUI 1.10.3 on Linux, connected to the emulated programmer of `../gui/tests/support` (the port name `COM4` was filled in by hand). After replacing `hoofdvenster.png`, check the callout coordinates at the top of `hoofdstukken/06-gebruik.tex`.
 
 After a new release, also update `\gui` and `\firmware` in `handleiding.tex` and the quoted screen messages (`\scherm{...}`), mainly in `hoofdstukken/09-problemen.tex`.
