@@ -51,7 +51,7 @@ void HexViewWidget::paintEvent(QPaintEvent *event) {
     QSize area_size = viewport()->size();
     QSize widget_size = this->get_widget_size();
     this->verticalScrollBar()->setPageStep(area_size.height() / charheight);
-    this->verticalScrollBar()->setRange(0, (widget_size.height() - area_size.height()) / charheight + 2);
+    this->verticalScrollBar()->setRange(0, qMax(0, (widget_size.height() - area_size.height()) / static_cast<int>(charheight) + 2));
 
     // grab colors
     settings.sync();
@@ -99,28 +99,34 @@ void HexViewWidget::paintEvent(QPaintEvent *event) {
     }
 
     for(unsigned int line_idx = start_idx, ypos = this->charheight * 2;  line_idx < end_idx; line_idx++, ypos += this->charheight) {
+        // only show bytes that exist: the last line can be incomplete
+        const unsigned int offset = line_idx * CHARACTERS_LINE;
+        if(offset >= static_cast<unsigned int>(this->data.size())) {
+            break;
+        }
+        const unsigned int nr_bytes = qMin(static_cast<unsigned int>(CHARACTERS_LINE), static_cast<unsigned int>(this->data.size()) - offset);
 
         // print address
         painter.setPen(address_color);
-        QString address = QString("%1").arg(line_idx * this->bytes_per_line, 10, 16, QChar('0'));
+        QString address = QString("%1").arg(offset, 10, 16, QChar('0'));
         painter.drawText(this->pos_addr, ypos, address);
 
         // print hex characters
-        for(unsigned int i=0; i<CHARACTERS_LINE; i++) {
+        for(unsigned int i=0; i<nr_bytes; i++) {
             if(i % 2 == 0) {
                 painter.setPen(column_color);
             } else {
                 painter.setPen(alt_column_color);
             }
-            const uint8_t ch = this->data[line_idx * bytes_per_line + i];
+            const uint8_t ch = this->data[offset + i];
             const QString hex_string  = QString("%1").arg(ch, 2, 16, QChar('0')).toUpper();
             painter.drawText(this->pos_hex + i * 3 * this->charwidth, ypos, hex_string);
         }
 
         // print ascii characters
         painter.setPen(ascii_color);
-        for(unsigned int i=0; i<CHARACTERS_LINE; i++) {
-            uint8_t ch = this->data[line_idx * bytes_per_line + i];
+        for(unsigned int i=0; i<nr_bytes; i++) {
+            uint8_t ch = this->data[offset + i];
             if ((ch < 0x20) || (ch > 0x7e)) {
                 ch = '.';
             }
@@ -138,9 +144,9 @@ QSize HexViewWidget::get_widget_size() const {
         return QSize(0, 0);
     }
 
-    unsigned int width = CHARACTERS_LINE + (this->bytes_per_line * this->charwidth);
-    unsigned int height = this->data.size() / this->bytes_per_line;
-    if(this->data.size() % this->bytes_per_line) {
+    unsigned int width = this->pos_ascii + CHARACTERS_LINE * this->charwidth;
+    unsigned int height = this->data.size() / CHARACTERS_LINE;
+    if(this->data.size() % CHARACTERS_LINE) {
         height++;
     }
 
@@ -155,10 +161,6 @@ QSize HexViewWidget::get_widget_size() const {
 void HexViewWidget::update_positions() {
     this->charwidth = fontMetrics().horizontalAdvance(QLatin1Char('9'));
     this->charheight = fontMetrics().height();
-
-    int service_symbol_width = ADR_LENGTH * this->charwidth + GAP_ADR_HEX + GAP_HEX_ASCII;
-
-    this->bytes_per_line = (this->size().width() - service_symbol_width) / (4 * this->charwidth) - 1; // 4 symbols per byte
 
     this->pos_addr = 0;
     this->pos_hex = ADR_LENGTH * this->charwidth + GAP_ADR_HEX;

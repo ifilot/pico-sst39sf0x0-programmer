@@ -197,6 +197,18 @@ private:
      */
     void resize_qbytearray(QByteArray* qb, unsigned int size);
 
+    /**
+     * @brief Check that there is data to write; warn the user if there is none
+     * @return whether there is data to write
+     */
+    bool has_flash_data();
+
+    /**
+     * @brief Pad the flash data with 0xFF, the value of erased flash, to a whole
+     *        number of banks: data is written per sector and verified per bank
+     */
+    void pad_flash_data();
+
 private slots:
     /**
      * @brief      Close the application

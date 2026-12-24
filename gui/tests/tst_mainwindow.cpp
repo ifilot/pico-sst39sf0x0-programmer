@@ -126,6 +126,12 @@ private slots:
     void read_rom_populates_hex_view();
     void flash_rom_quick_runs_program_and_verify_workflow();
     void flash_rom_quick_worker_abort_is_reported();
+    void flash_without_data_leaves_chip_untouched_data();
+    void flash_without_data_leaves_chip_untouched();
+    void flash_rom_quick_pads_partial_banks_data();
+    void flash_rom_quick_pads_partial_banks();
+    void hex_view_rows_do_not_depend_on_width();
+    void hex_view_small_data_does_not_scroll();
     void destruction_waits_for_active_read();
     void menu_actions_have_visible_icons();
     void right_control_panel_fits_scroll_viewport();
@@ -363,6 +369,99 @@ void MainWindowTest::flash_rom_quick_worker_abort_is_reported() {
     QVERIFY(QMetaObject::invokeMethod(&window, "flash_rom_quick", Qt::DirectConnection));
 
     QTRY_VERIFY(watcher.messages.join("\n").contains("Operation terminated unexpectedly"));
+}
+
+void MainWindowTest::flash_without_data_leaves_chip_untouched_data() {
+    QTest::addColumn<QString>("slot");
+    QTest::newRow("write rom") << "flash_rom_quick";
+    QTest::newRow("write rom to bank") << "flash_bank";
+}
+
+void MainWindowTest::flash_without_data_leaves_chip_untouched() {
+    QFETCH(QString, slot);
+    const QByteArray original(128 * 1024, static_cast<char>(0xA5));
+    auto backend = std::make_shared<FirmwareEmulatorBackend>(original, QByteArray("PICOSST39-V1.3.0"), 0xBFB5);
+    auto logs = std::make_shared<QStringList>();
+    MainWindow window(logs, nullptr, buildFactory(backend));
+    ModalDialogWatcher watcher;
+
+    // reject the bank selection dialog, should it appear
+    QTimer reject_timer;
+    connect(&reject_timer, &QTimer::timeout, [] {
+        auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if(dialog && !qobject_cast<QMessageBox*>(dialog)) {
+            dialog->reject();
+        }
+    });
+    reject_timer.start(10);
+
+    addEmulatedPort(window);
+    QVERIFY(QMetaObject::invokeMethod(&window, "select_com_port", Qt::DirectConnection));
+    QVERIFY(QMetaObject::invokeMethod(&window, "read_chip_id", Qt::DirectConnection));
+    QVERIFY(QMetaObject::invokeMethod(&window, slot.toLatin1().constData(), Qt::DirectConnection));
+
+    QTRY_VERIFY(watcher.messages.join("\n").contains("There is no data to write"));
+    QCOMPARE(backend->flashContents(), original);
+}
+
+void MainWindowTest::flash_rom_quick_pads_partial_banks_data() {
+    QTest::addColumn<int>("size");
+    QTest::newRow("less than a sector") << 100;
+    QTest::newRow("less than a bank") << 0x2000;
+    QTest::newRow("bank and a sector") << 0x5000;
+    QTest::newRow("bank and a few bytes") << 0x4003;
+}
+
+void MainWindowTest::flash_rom_quick_pads_partial_banks() {
+    QFETCH(int, size);
+    auto backend = std::make_shared<FirmwareEmulatorBackend>(
+        QByteArray(128 * 1024, static_cast<char>(0xA5)), QByteArray("PICOSST39-V1.3.0"), 0xBFB5);
+    auto logs = std::make_shared<QStringList>();
+    MainWindow window(logs, nullptr, buildFactory(backend));
+    ModalDialogWatcher watcher;
+
+    addEmulatedPort(window);
+    QVERIFY(QMetaObject::invokeMethod(&window, "select_com_port", Qt::DirectConnection));
+    QVERIFY(QMetaObject::invokeMethod(&window, "read_chip_id", Qt::DirectConnection));
+
+    QByteArray data(size, 0);
+    for(int i=0; i<data.size(); i++) {
+        data[i] = static_cast<char>((i * 9) & 0xFF);
+    }
+    hexView(window)->set_data(data);
+    QVERIFY(QMetaObject::invokeMethod(&window, "flash_rom_quick", Qt::DirectConnection));
+
+    QTRY_VERIFY(!watcher.messages.isEmpty());
+    QVERIFY2(watcher.messages.join("\n").contains("Cartridge was successfully flashed"),
+             qPrintable(watcher.messages.join("\n")));
+    // the file, followed by erased flash
+    const QByteArray expected = data + QByteArray(128 * 1024 - size, static_cast<char>(0xFF));
+    QVERIFY(backend->flashContents() == expected);
+}
+
+void MainWindowTest::hex_view_rows_do_not_depend_on_width() {
+    HexViewWidget view;
+    view.set_data(QByteArray(0x4000, static_cast<char>(0x5A)));
+
+    QSet<int> ranges;
+    for(int width : {600, 700, 900, 1400}) {
+        view.resize(width, 600);
+        view.grab();
+        ranges.insert(view.verticalScrollBar()->maximum());
+    }
+    QCOMPARE(ranges.size(), 1);
+
+    // one row for every 16 bytes
+    const int visible = view.viewport()->height() / view.fontMetrics().height();
+    QVERIFY(qAbs(*ranges.begin() - (0x4000 / 16 - visible)) <= 2);
+}
+
+void MainWindowTest::hex_view_small_data_does_not_scroll() {
+    HexViewWidget view;
+    view.set_data(QByteArray(20, static_cast<char>(0x5A)));
+    view.resize(700, 600);
+    view.grab();
+    QCOMPARE(view.verticalScrollBar()->maximum(), 0);
 }
 
 void MainWindowTest::destruction_waits_for_active_read() {

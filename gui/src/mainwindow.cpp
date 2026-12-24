@@ -492,6 +492,31 @@ void MainWindow::resize_qbytearray(QByteArray* qb, unsigned int size) {
     }
 }
 
+/**
+ * @brief Check that there is data to write; warn the user if there is none
+ * @return whether there is data to write
+ */
+bool MainWindow::has_flash_data() {
+    if(!this->hex_widget->get_data().isEmpty()) {
+        return true;
+    }
+
+    this->raise_error_window(QMessageBox::Warning,
+                             "There is no data to write. Please open a file or select a ROM image first. "
+                             "The chip has not been changed.");
+    return false;
+}
+
+/**
+ * @brief Pad the flash data with 0xFF to a whole number of banks
+ */
+void MainWindow::pad_flash_data() {
+    const int remainder = this->flash_data.size() % BANKSIZE;
+    if(remainder != 0) {
+        this->flash_data.append(QByteArray(BANKSIZE - remainder, static_cast<char>(0xFF)));
+    }
+}
+
 /****************************************************************************
  *  SIGNALS :: COMMUNICATION INTERFACE ROUTINES
  ****************************************************************************/
@@ -1210,6 +1235,11 @@ void MainWindow::scan_chip_result_ready() {
  * @brief Put rom on flash cartridge
  */
 void MainWindow::flash_rom() {
+    // do not erase anything when there is nothing to write
+    if(!this->has_flash_data()) {
+        return;
+    }
+
     // store flash data
     qDebug() << "Loading flash data";
     this->flash_data = this->hex_widget->get_data();
@@ -1243,6 +1273,7 @@ void MainWindow::flash_rom() {
             return;
         }
     }
+    this->pad_flash_data();
 
     // dispatch thread
     this->timer1.start();
@@ -1266,6 +1297,11 @@ void MainWindow::flash_rom() {
  * @brief Put rom on flash cartridge
  */
 void MainWindow::flash_rom_quick() {
+    // do not erase anything when there is nothing to write
+    if(!this->has_flash_data()) {
+        return;
+    }
+
     // store flash data
     qDebug() << "Loading flash data";
     this->flash_data = this->hex_widget->get_data();
@@ -1299,6 +1335,7 @@ void MainWindow::flash_rom_quick() {
             return;
         }
     }
+    this->pad_flash_data();
 
     // dispatch thread
     this->timer1.start();
@@ -1322,6 +1359,11 @@ void MainWindow::flash_rom_quick() {
  * @brief Put rom on flash cartridge
  */
 void MainWindow::flash_bank() {
+    // do not erase anything when there is nothing to write
+    if(!this->has_flash_data()) {
+        return;
+    }
+
     // select to which bank to flash
     DialogSlotSelection dialog(this->num_blocks / BLOCKSPERBANK);
     int res = dialog.exec();
