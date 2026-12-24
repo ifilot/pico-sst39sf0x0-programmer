@@ -49,7 +49,7 @@ strip "${DIST_DIR}/${APP_NAME}.exe" || true
 
 ldd "${DIST_DIR}/${APP_NAME}.exe" | awk '{print $3}' | while read -r path; do
   case "$path" in
-    /mingw64/bin/*.dll)
+    "$MINGW_PREFIX"/bin/*.dll)
       dll="$(basename "$path")"
       echo "  + $dll"
       cp -n "$path" "${DIST_DIR}/"
