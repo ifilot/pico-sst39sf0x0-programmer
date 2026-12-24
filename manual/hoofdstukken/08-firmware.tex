@@ -1,0 +1,44 @@
+\section{Firmware bijwerken}
+\label{sec:firmware}
+
+De \emph{firmware} is het programma op de Pico in de programmer. Welke versie
+erop staat, ziet u na het verbinden achter \veld{Board id}. \programma{} werkt
+met versie 1.3.0 en nieuwer. De nieuwste firmware staat op de downloadpagina
+(\cref{sec:verbinden}), in twee soorten:
+
+{\raggedright\small
+\begin{itemize}
+  \item \textbf{Pico} (RP2040):\\
+        \bestand{pico-sst39sf0x0-programmer-firmware.uf2}
+  \item \textbf{Pico\,2} (RP2350):\\
+        \bestand{pico2-sst39sf0x0-programmer-firmware.uf2}
+\end{itemize}\par}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.60\columnwidth}{renders/btsl}
+  \draw[pijl] ([yshift=9mm]clip) -- ([yshift=1mm]clip);
+\end{tekening}
+\caption{Druk de BOOTSEL-knop in met een rechtgebogen paperclip.}
+\label{fig:btsl}
+\end{figure}
+
+\begin{stappen}
+  \item Download het bestand voor uw Pico.
+  \item Trek de USB-kabel uit de programmer en haal de chip uit de voet.
+  \item Steek een rechtgebogen paperclip of een dun draadje in het
+        \textbf{BTSL}-gaatje tot u de knop voelt klikken. \textbf{Houd de knop
+        ingedrukt} en steek de USB-kabel in. Laat daarna los.
+  \item Op de pc verschijnt een nieuwe schijf, \bestand{RPI-RP2} of
+        \bestand{RP2350}. Kopieer het \bestand{.uf2}-bestand naar die schijf.
+  \item De schijf verdwijnt vanzelf: de firmware staat erop. Klik in het
+        programma op \knop{Scan} en controleer de versie.
+\end{stappen}
+
+\begin{tip}
+Aan de naam van de schijf ziet u welke Pico in uw programmer zit:
+\bestand{RPI-RP2} is een Pico, \bestand{RP2350} een Pico\,2.
+\end{tip}
+
+De Pico raakt hierbij niet beschadigd. Gaat er iets mis, begin dan opnieuw bij
+stap~2.

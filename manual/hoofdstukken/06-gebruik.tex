@@ -1,0 +1,143 @@
+\section{Lezen en schrijven}
+\label{sec:gebruik}
+
+\begin{figure*}[t]
+\centering
+\begin{tekening}{97mm}{scherm-hoofdvenster}
+  \coordinate (info) at (0.012,0.949);
+  \coordinate (hex) at (0.02,0.60);
+  \coordinate (herlaad) at (0.03,0.061);
+  \coordinate (poort) at (0.961,0.87);
+  \coordinate (roms) at (0.961,0.73);
+  \coordinate (chiptype) at (0.78,0.623);
+  \coordinate (acties) at (0.961,0.47);
+  \coordinate (balk) at (0.961,0.354);
+  \coordinate (status) at (0.004,0.014);
+  \tekstlinks{0.93}{info}{\textbf{Het bestand}: naam, grootte en MD5-controlegetal}
+  \tekstlinks{0.60}{hex}{\textbf{De inhoud}: links de plaats, in het midden de bytes, rechts dezelfde bytes als tekst}
+  \tekstlinks{0.20}{herlaad}{\textbf{Reload file}: lees het bestand opnieuw van de schijf}
+  \tekstlinks{0.03}{status}{\textbf{Statusregel}: wat het programma doet}
+  \tekstrechts{0.90}{poort}{\textbf{Serial interface}: verbinding met de programmer (\cref{sec:verbinden})}
+  \tekstrechts{0.74}{roms}{\textbf{ROM images}: kant-en-klare ROM's (\cref{sec:laden})}
+  \tekstrechts{0.61}{chiptype}{het type van de chip in de voet}
+  \tekstrechts{0.47}{acties}{\textbf{Operations}: alles wat u met de chip kunt doen}
+  \tekstrechts{0.33}{balk}{\textbf{Voortgang}}
+\end{tekening}
+\caption{Het venster van \programma{} \gui. De knoppen onder \emph{Operations}
+werken pas als de programmer is verbonden en de chip is herkend.}
+\label{fig:venster}
+\end{figure*}
+
+Links in het venster staan de gegevens waarmee u werkt (\cref{fig:venster}).
+\knop{Write ROM} en \knop{Write ROM to bank} schrijven precies wat daar staat;
+\knop{Read ROM} en \knop{Read P2000T Cartridge} zetten er de gelezen gegevens
+neer.
+
+\subsection{Een ROM laden}
+\label{sec:laden}
+
+\subsubsection{Een eigen bestand}
+Kies \menu{File}{Open} en kies het bestand. De laatste vijf bestanden vindt u
+terug onder \menu{File}{Recent files}. Een bestand mag hoogstens 512\,KiB groot
+zijn.
+
+Is het bestand kleiner dan 16\,KiB, dan vraagt het programma of het moet worden
+aangevuld met nullen. Kies \knop{Yes} voor een cartridge van de \pc.
+
+\subsubsection{Een kant-en-klare ROM}
+Klik onder \emph{ROM images} op \knop{P2000T Multicart ROM} (32 programma's voor
+een chip van 512\,KiB), op \knop{C64 Multicart ROM}, of op
+\knop{Select other ROM} voor de andere ROM's (\cref{fig:rommenu}). De ROM's voor
+de \pc{} haalt het programma van internet; die voor de P2000M en de C64 zitten
+in het programma zelf.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\columnwidth]{img/scherm-rom-menu}
+\caption{De ROM's onder \emph{Select other ROM}, \emph{Philips P2000T}.}
+\label{fig:rommenu}
+\end{figure}
+
+\begin{tip}
+Gebruikt u de programmer niet voor deze computers, zet dan in
+\menu{Edit}{Settings} het vinkje bij \veld{Show retroroms} uit. In hetzelfde
+venster kiest u de kleuren van de gegevens.
+\end{tip}
+
+\subsection{De hele chip schrijven}
+\label{sec:schrijven}
+\begin{stappen}
+  \item Plaats de chip en klik op \knop{Identify chip}.
+  \item Laad een ROM (\cref{sec:laden}) en controleer of de gegevens links in
+        het venster staan.
+  \item Klik op \knop{Write ROM}. Het programma wist de chip en schrijft
+        daarna de gegevens, vanaf het begin van de chip.
+  \item Wacht op de controle. Het programma leest de chip terug en meldt
+        \scherm{Cartridge was successfully flashed. Data integrity verified.}
+\end{stappen}
+
+\begin{letop}
+\knop{Write ROM} vraagt niet om een bevestiging en wist de \textbf{hele} chip.
+Wilt u één programma toevoegen aan een chip met meer programma's, gebruik dan
+\knop{Write ROM to bank}.
+\end{letop}
+
+Is het bestand kleiner dan de chip, dan blijft de rest van de chip leeg
+(\texttt{FF}). Is het bestand groter dan de chip, dan vraagt het programma of het
+de rest mag weglaten.
+
+\subsection{Eén bank schrijven}
+\label{sec:bank}
+Een cartridge van de \pc{} is 16\,KiB groot. Op één chip passen er dus 8, 16 of
+32, elk in een eigen \emph{bank}.
+
+\begin{stappen}
+  \item Laad een ROM van hoogstens 16\,KiB. Een kleiner bestand vult het
+        programma aan met nullen.
+  \item Klik op \knop{Write ROM to bank}.
+  \item Klik op het nummer van de bank (\cref{fig:bank}). Het programma wist en
+        schrijft alleen die bank en controleert hem. De andere banken blijven
+        zoals ze zijn.
+\end{stappen}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\columnwidth]{img/scherm-bank-kiezen}
+\caption{Een bank kiezen op een SST39SF040. De eerste bank heeft nummer~0.}
+\label{fig:bank}
+\end{figure}
+
+Welke stand van de DIP-schakelaar bij een bank hoort, leest u in
+\cref{sec:dip}.
+
+\subsection{Een chip lezen en bewaren}
+\label{sec:lezen}
+\begin{stappen}
+  \item Plaats de chip en klik op \knop{Identify chip}.
+  \item Klik op \knop{Read ROM}. Het programma leest de hele chip.
+  \item Kies \menu{File}{Save} en typ een naam die eindigt op
+        \bestand{.bin}.
+\end{stappen}
+
+Zo maakt u ook een kopie: lees de eerste chip, plaats een andere chip van
+dezelfde grootte, klik op \knop{Identify chip} en daarna op \knop{Write ROM}.
+
+\subsection{Bekijken wat er op de chip staat}
+\label{sec:scan}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\columnwidth]{img/scherm-banken}
+\caption{De inhoud van een SST39SF010, bank voor bank.}
+\label{fig:banken}
+\end{figure}
+
+Klik op \knop{Scan slots}. Het programma leest de chip en toont per bank de naam
+van het programma, als het dat herkent, en het MD5-controlegetal.
+\scherm{Unknown} betekent alleen dat het programma niet in de lijst staat.
+\scherm{Free} is een lege bank. Met de knop achter een bank kopieert u het
+controlegetal.
+
+\subsection{Een chip wissen}
+Klik op \knop{Erase chip} en bevestig met \knop{Yes}. Alle bytes krijgen de
+waarde \texttt{FF}. Voor het schrijven hoeft u de chip niet zelf te wissen.

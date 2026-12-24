@@ -1,0 +1,61 @@
+\section{Problemen oplossen}
+\label{sec:problemen}
+
+\newcommand\probleem[1]{\needspace{4\baselineskip}\subsubsection*{#1}}
+
+{\raggedright
+\subsubsection*{\scherm{Could not find a communication port with a matching id}}
+De pc ziet de programmer niet. Probeer een andere USB-kabel: veel kabels laden
+alleen op. Druk op de resetknop en klik weer op \knop{Scan}. Helpt dat niet,
+zet de firmware er dan opnieuw op (\cref{sec:firmware}).
+
+\probleem{\scherm{There are at least 2 devices that share the same id}}
+Er is nog een apparaat met een Raspberry Pi Pico aangesloten. Trek dat los en
+klik op \knop{Scan}, of kies zelf de goede poort en klik op \knop{Select}.
+
+\probleem{\scherm{Invalid board identifier token read}}
+De gekozen poort hoort niet bij de programmer. Kies een andere poort.
+
+\probleem{\scherm{Your board firmware is outdated}}
+Werk de firmware bij (\cref{sec:firmware}).
+
+\probleem{\scherm{The chip id does not match the proper value}}
+De programmer herkent de chip niet. Controleer of de hendel helemaal omlaag
+staat, of de inkeping naar links wijst en of het een SST39SF010, SST39SF020 of
+SST39SF040 is. Neem de chip uit, buig kromme pootjes recht en plaats hem
+opnieuw.
+
+\probleem{\scherm{Different chip in socket}}
+In de voet zit een chip van een andere grootte dan net. Klik op
+\knop{Identify chip}.
+
+\probleem{\scherm{There is no data to write}}
+Er is nog geen ROM geladen. Open een bestand of kies een ROM
+(\cref{sec:laden}). Er is niets op de chip veranderd.
+
+\probleem{\scherm{Image size does not match 16kb}}
+\knop{Write ROM to bank} werkt alleen met bestanden tot 16\,KiB. Gebruik voor een
+groter bestand \knop{Write ROM}.
+
+\probleem{\scherm{Data integrity could not be verified}}
+Wat er op de chip staat, is niet gelijk aan het bestand. Plaats de chip opnieuw
+en schrijf hem nog een keer. Blijft de fout, dan is de chip waarschijnlijk
+versleten of defect.
+
+\probleem{\scherm{Operation terminated unexpectedly}}
+De verbinding is verbroken of de chip maakt geen contact. Controleer de kabel
+en de chip, klik op \knop{Scan} en op \knop{Identify chip}.
+
+\probleem{\scherm{Could not download the image}}
+De ROM's voor de \pc{} komen van internet. Controleer de verbinding en probeer
+het opnieuw.
+
+\probleem{Een uitgelezen cartridge bevat alleen dezelfde bytes}
+De cartridge maakt geen contact, of zit verkeerd om. Controleer of B-SIDE en de
+voorkant van de cartridge naar u toe wijzen (\cref{sec:slot1}).
+\par}
+
+\begin{tip}[Het logboek]
+Met \toets{F2} of \menu{Help}{Debug Log} opent u het logboek van het programma.
+Klik op \knop{Save…} om het te bewaren en stuur het mee als u een probleem meldt.
+\end{tip}

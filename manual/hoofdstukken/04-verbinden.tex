@@ -1,0 +1,56 @@
+\section{Verbinden met de pc}
+\label{sec:verbinden}
+
+\subsection{Het programma installeren}
+De nieuwste versie staat onder \emph{Assets} op de downloadpagina:
+\begin{center}
+\begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=1.2pt,
+  arc=0pt, width=0.96\columnwidth, left=2mm, right=2mm, top=1.5mm,
+  bottom=1.5mm, halign=center]
+{\kopletter\small DOWNLOAD}\\[1mm]
+{\small\ttfamily\bfseries
+\href{https://github.com/ifilot/pico-sst39sf0x0-programmer/releases/latest}{github.com/ifilot/}\\
+\href{https://github.com/ifilot/pico-sst39sf0x0-programmer/releases/latest}{pico-sst39sf0x0-programmer/releases}}
+\end{tcolorbox}
+\end{center}
+
+{\raggedright
+\begin{stappen}
+  \item Download \bestand{pico-sst39sf0x0-programmer-\allowbreak installer-win64.exe}.
+  \item Start het bestand en volg de stappen. U heeft geen
+        beheerdersrechten nodig.
+  \item Start \bestand{pico-sst39sf0x0-programmer} vanuit het startmenu.
+\end{stappen}\par}
+
+Voor Linux bouwt u het programma zelf uit de broncode, in de map
+\bestand{gui} van hetzelfde project.
+
+\subsection{Verbinding maken}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.62\columnwidth}{renders/programmer-achter}
+  \draw[pijl, shorten >=0.5mm] (usb_out) -- (usb);
+\end{tekening}
+\caption{De micro-USB-aansluiting zit aan de achterkant.}
+\label{fig:usb}
+\end{figure}
+
+\begin{stappen}
+  \item Verbind de programmer met een USB-kabel met de pc.
+  \item Klik in het programma op \knop{Scan}. Is er één programmer, dan maakt
+        het programma meteen verbinding.
+  \item Controleer of achter \veld{Board id} een naam staat die begint met
+        \scherm{PICOSST39-v}. Het getal erachter is de versie van de firmware.
+        De knoppen \knop{Identify chip} en \knop{Read P2000T Cartridge} werken nu.
+\end{stappen}
+
+Vindt het programma meer apparaten, kies dan zelf de goede poort bij
+\veld{COM port} en klik op \knop{Select}. Andere apparaten met een Raspberry Pi
+Pico melden zich met hetzelfde nummer. Trek die bij twijfel los en klik weer op
+\knop{Scan}.
+
+\begin{tip}
+Klik opnieuw op \knop{Scan} als u op de resetknop heeft gedrukt of de kabel
+los is geweest.
+\end{tip}

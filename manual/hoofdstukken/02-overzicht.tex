@@ -1,0 +1,89 @@
+\section{Overzicht}
+\label{sec:overzicht}
+
+\subsection{De programmer}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.88\columnwidth}{renders/programmer-3d}
+  \aanwijzing{zif}{1}{(0.72,0.36)}
+  \aanwijzing{lever}{2}{(0.03,0.08)}
+  \aanwijzing{rst}{3}{(0.24,-0.05)}
+  \aanwijzing{read}{4}{(0.42,-0.02)}
+  \aanwijzing{write}{5}{(0.56,0.07)}
+  \aanwijzing{btsl}{6}{(0.50,1.00)}
+\end{tekening}
+\caption{De programmer met een chip in de voet.}
+\label{fig:programmer}
+\end{figure}
+
+\begin{legenda}
+  \item[1] \textbf{ZIF-voet} voor de chip. U hoeft de chip er niet in te
+           duwen: de hendel klemt hem vast.
+  \item[2] \textbf{Hendel}. Omhoog is de voet open, omlaag zit de chip vast
+           (\cref{sec:chip}).
+  \item[3] \textbf{Resetknop} (RST): start de programmer opnieuw.
+  \item[4] \textbf{Groen lampje}: lezen.
+  \item[5] \textbf{Rood lampje}: schrijven of wissen.
+  \item[6] \textbf{BTSL-gaatje}. Hieronder zit de BOOTSEL-knop van de Pico. Die
+           heeft u alleen nodig om de firmware bij te werken
+           (\cref{sec:firmware}).
+  \item[7] \textbf{Micro-USB-aansluiting}, aan de achterkant
+           (\cref{fig:usb}).
+\end{legenda}
+
+De opschriften kunnen per behuizing verschillen: niet op elke behuizing staat
+RST bij de resetknop.
+
+\subsection{De lampjes}
+\label{sec:lampjes}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\columnwidth}{@{}c@{\hspace{3mm}}>{\bfseries}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Lampje} & \textbf{Betekenis} \\
+\midrule
+\lampjes{10} & Groen & de programmer leest de chip of cartridge, ook tijdens het
+  controleren na het schrijven \\
+\lampjes{01} & Rood & de programmer schrijft of wist de chip \\
+\lampjes{00} & Uit & de programmer is in rust. De lampjes laten
+  \emph{niet} zien of er stroom is \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Bij het lezen en schrijven gaan de lampjes telkens even aan en uit. Dat is
+normaal.
+
+\subsection{De printplaat}
+
+U hoeft de behuizing voor normaal gebruik nooit te openen. Aan de bovenkant van
+de printplaat zitten de onderdelen die u gebruikt (\cref{fig:pcbboven}), aan de
+onderkant de elektronica die de Pico met de chip verbindt (\cref{fig:pcbonder}).
+De Pico werkt op 3,3\,V en de chip op 5\,V.
+
+\begin{figure*}[t]
+\centering
+\begin{tekening}{88mm}{renders/pcb-boven}
+  \tekstlinks{0.80}{U2}{\textbf{U2} · ZIF-voet\\voor de chip, 32 pootjes}
+  \tekstlinks{0.09}{SW1}{\textbf{SW1} · resetknop\\start de Pico opnieuw}
+  \tekstrechts{0.95}{usb}{\textbf{micro-USB} van de Pico\\stroom, en de verbinding met de pc}
+  \tekstrechts{0.75}{bootsel}{\textbf{BOOTSEL} · knop op de Pico\\onder het BTSL-gaatje}
+  \tekstrechts{0.48}{U5}{\textbf{U5} · Raspberry Pi Pico of Pico\,2\\voert de opdrachten van de pc uit}
+  \tekstrechts{0.24}{D3}{\textbf{D3} · rood lampje\\schrijven en wissen}
+  \tekstrechts{0.05}{D2}{\textbf{D2} · groen lampje\\lezen}
+\end{tekening}
+\caption{Bovenkant van de printplaat, met de USB-aansluiting boven.}
+\label{fig:pcbboven}
+
+\vspace{4mm}
+\begin{tekening}{88mm}{renders/pcb-onder}
+  \tekstlinks{0.42}{U4,U1,U3}{\textbf{U1, U3, U4} · 74HC573\\onthouden het adres voor de chip}
+  \tekstrechts{0.90}{Q6}{\textbf{Q1--Q24} · BSS138\\passen de signalen aan tussen 3,3\,V en 5\,V}
+  \tekstrechts{0.72}{RN5}{\textbf{RN1--RN12} · 10\,k\textohm\\weerstanden bij de BSS138's}
+  \tekstrechts{0.50}{D1}{\textbf{D1} · diode\\beschermt als de chip verkeerd om zit}
+\end{tekening}
+\caption{Onderkant van de printplaat, met de USB-aansluiting boven.}
+\label{fig:pcbonder}
+\end{figure*}

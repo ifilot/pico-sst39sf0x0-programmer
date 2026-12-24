@@ -1,0 +1,277 @@
+% SPDX-FileCopyrightText: 2026 Ivo Filot <ivo@ivofilot.nl>
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Huisstijl van de handleiding: zwart-wit, in de geest van een
+% montagehandleiding. Dezelfde stijl als de handleiding van de SD-kaart
+% Cartridge (p2000t-sdcard). Noto Sans (meegeleverd met TeX Live), twee kolommen,
+% grote stapnummers, pictogrammen en aanwijslijnen in TikZ.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stijl/handleiding}[2026/12/24 PICO Flasher]
+
+% --------------------------------------------------------------------------
+% pagina
+% --------------------------------------------------------------------------
+\RequirePackage[a4paper, top=20mm, bottom=22mm, inner=17mm, outer=17mm,
+                columnsep=8mm, headsep=6mm, footskip=12mm]{geometry}
+\RequirePackage[dutch]{babel}
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta, shapes.geometric, babel}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[font=small, labelfont=bf, labelsep=period, justification=raggedright,
+                singlelinecheck=false]{caption}
+\RequirePackage{stfloats}       % figure* ook onderaan een pagina
+\RequirePackage{needspace}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage[dutch, nameinlink]{cleveref}
+\crefname{section}{hoofdstuk}{hoofdstukken}
+\Crefname{section}{Hoofdstuk}{Hoofdstukken}
+\crefname{subsection}{paragraaf}{paragrafen}
+\Crefname{subsection}{Paragraaf}{Paragrafen}
+\crefname{figure}{figuur}{figuren}
+\Crefname{figure}{Figuur}{Figuren}
+\RequirePackage{tocloft}
+\setlength{\cftbeforesecskip}{1.2pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cfttoctitlefont}{\kopletter\Large}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{2mm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip plus 2pt minus 1pt}
+\raggedbottom
+\frenchspacing
+\emergencystretch=2em
+
+% --------------------------------------------------------------------------
+% letters: Noto Sans, de letter van moderne montagehandleidingen
+% --------------------------------------------------------------------------
+\setmainfont{NotoSans}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+                       ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{NotoSans}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+                       ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmonofont{NotoSansMono}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+                           Scale=MatchLowercase]
+\newfontfamily\kopletter{NotoSans}[Extension=.ttf, UprightFont=*-ExtraBold,
+                                   BoldFont=*-Black]
+\newfontfamily\dunletter{NotoSans}[Extension=.ttf, UprightFont=*-Light]
+% wiskunde (pijlen in tabellen): een OpenType-letter, schaalbaar in elke grootte
+\RequirePackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% --------------------------------------------------------------------------
+% koppen: nummer in een zwart blok
+% --------------------------------------------------------------------------
+\newcommand\nummerblok[1]{%
+  \tikz[baseline=(n.base)]\node[fill=black, text=white, inner sep=0pt,
+    minimum width=7.5mm, minimum height=7.5mm, font=\kopletter\Large](n){#1};}
+\titleformat{\section}{\kopletter\Large\raggedright}{\nummerblok{\thesection}}{3mm}{}
+\titlespacing*{\section}{0pt}{4ex plus 1ex minus .5ex}{1.6ex}
+\titleformat{\subsection}{\kopletter\normalsize\raggedright}{\thesubsection}{2mm}{}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .4ex}{0.6ex}
+\titleformat{\subsubsection}[runin]{\bfseries}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{0pt}{1.2ex}{0.6em}
+
+% --------------------------------------------------------------------------
+% kop- en voettekst
+% --------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\bfseries PICO Flasher}
+\fancyhead[R]{\footnotesize\leftmark}
+\fancyfoot[LE,RO]{\tikz\node[fill=black, text=white, font=\kopletter\small,
+                  inner sep=0pt, minimum width=8mm, minimum height=6mm]{\thepage};}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+% --------------------------------------------------------------------------
+% lijsten
+% --------------------------------------------------------------------------
+\setlist{itemsep=1pt, topsep=2pt, parsep=0pt, leftmargin=*}
+\setlist[itemize]{label=\textbullet}
+% genummerde handelingen: zwarte cirkel met wit cijfer
+\newcommand\stapcirkel[1]{%
+  \tikz[baseline=(n.base)]\node[circle, fill=black, text=white, inner sep=0pt,
+    minimum size=4.4mm, font=\sffamily\bfseries\footnotesize](n){#1};}
+\newlist{stappen}{enumerate}{1}
+\setlist[stappen]{label=\protect\stapcirkel{\arabic*}, leftmargin=7mm, labelsep=2mm,
+                  itemsep=3pt, topsep=3pt}
+
+% --------------------------------------------------------------------------
+% toetsen, bestanden
+% --------------------------------------------------------------------------
+\newcommand\toets[1]{%
+  \tikz[baseline=(k.base)]\node[draw, line width=0.5pt, rounded corners=1.2pt,
+    inner xsep=2pt, inner ysep=1.2pt, font=\sffamily\small\bfseries](k){\strut #1};}
+\newcommand\bestand[1]{\texttt{#1}}
+% Clickable web address, printed without https:// so it can be typed over.
+\newcommand\webadres[1]{\href{https://#1}{\texttt{#1}}}
+\newcommand\sleuf[1]{\textbf{SLOT\,#1}}
+\newcommand\pc{P2000T}
+\newcommand\programma{PICO SST39sf0x0 Programmer}
+% tekst zoals het scherm van de \pc{} hem toont
+\newcommand\scherm[1]{\texttt{#1}}
+% variabele in een opdracht: cursief, in de gewone letter
+\newcommand\var[1]{{\normalfont\itshape #1}}
+
+% --------------------------------------------------------------------------
+% waarschuwingen en tips
+% --------------------------------------------------------------------------
+% Warning triangle; the exclamation mark is drawn, not set, so that it sits
+% exactly on the triangle's axis.
+\newcommand\icoonlet{%
+  \tikz[baseline=-0.75ex, line join=round]{%
+    \draw[line width=1.2pt] (-4.6mm,-3.2mm) -- (4.6mm,-3.2mm) -- (0,4.75mm) -- cycle;
+    \fill (-0.55mm,2.0mm) -- (0.55mm,2.0mm) -- (0.32mm,-1.0mm) -- (-0.32mm,-1.0mm) -- cycle;
+    \fill (0,-2.0mm) circle[radius=0.5mm];}}
+\newcommand\icooninfo{%
+  \tikz[baseline=-0.75ex]{\node[circle, draw, line width=1.2pt, minimum size=7.5mm,
+    inner sep=0pt, font=\kopletter\large]{i};}}
+\newtcolorbox{letop}[1][Let op]{enhanced, colback=white, colframe=black,
+  boxrule=1.1pt, arc=0pt, left=13mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small,
+  overlay={\node at ([xshift=6.5mm]frame.west) {\icoonlet};},
+  before upper={\textbf{\MakeUppercase{#1}}\quad}}
+\newtcolorbox{tip}[1][Tip]{enhanced, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=13mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small,
+  overlay={\node at ([xshift=6.5mm]frame.west) {\icooninfo};},
+  before upper={\textbf{#1}\quad}}
+
+% --------------------------------------------------------------------------
+% goed / fout
+% --------------------------------------------------------------------------
+\newcommand\goed{\tikz[baseline=-0.7ex]{\draw[line width=1.1pt] (0,0) circle (2.6mm);
+  \draw[line width=1.6pt, line cap=round, line join=round]
+    (-1.3mm,0) -- (-0.3mm,-1.0mm) -- (1.4mm,1.1mm);}}
+\newcommand\fout{\tikz[baseline=-0.7ex]{\fill (0,0) circle (2.6mm);
+  \draw[white, line width=1.6pt, line cap=round]
+    (-1.1mm,-1.1mm) -- (1.1mm,1.1mm) (-1.1mm,1.1mm) -- (1.1mm,-1.1mm);}}
+
+% --------------------------------------------------------------------------
+% pictogrammen (TikZ, eenheid mm)
+% --------------------------------------------------------------------------
+% aan/uit-symbool (IEC 60417-5009), midden op de oorsprong
+\newcommand\pictoaanuit{%
+  \draw[line width=1.3pt, line cap=round] (0,0.2) -- (0,2.7);
+  \draw[line width=1.3pt, line cap=round] (55:2.2) arc (55:-235:2.2);}
+
+% --------------------------------------------------------------------------
+% een lampje
+%   \lampje{1}  brandt (zwart met stralen)
+%   \lampje{h}  half (grijs: tijdens het ademen)
+%   \lampje{0}  uit (wit)
+%   \lampjes{0h1h0}  een reeks, van links naar rechts in de tijd
+% --------------------------------------------------------------------------
+\newcommand\lampjeteken[2]{% #1 = x in mm, #2 = 0, h of 1
+  \if1#2
+    \fill (#1,0) circle (1.6);
+    \foreach \a in {0,45,...,315}
+      \draw[line width=0.45pt, line cap=round] ([shift={(\a:2.1)}]#1,0) -- ([shift={(\a:2.7)}]#1,0);
+  \else\if h#2
+    \draw[line width=0.6pt, fill=black!40] (#1,0) circle (1.6);
+  \else
+    \draw[line width=0.6pt, fill=white] (#1,0) circle (1.6);
+  \fi\fi}
+\newcommand\lampje[2][1]{%
+  \tikz[baseline=-0.6ex, x=1mm, y=1mm, scale=#1]{\useasboundingbox (-2.8,-2.8) rectangle (2.8,2.8);
+    \lampjeteken{0}{#2}}}
+\newcount\lampjen
+\newcommand\lampjes[1]{%
+  \tikz[baseline=-0.6ex, x=1mm, y=1mm]{\global\lampjen=0
+    \lampjesbits#1\relax
+    \useasboundingbox (-2.8,-2.8) rectangle (6.4*\the\lampjen-3.6,2.8);}}
+\def\lampjesbits#1#2\relax{%
+  \lampjeteken{6.4*\the\lampjen}{#1}\global\advance\lampjen by 1
+  \ifx\relax#2\relax\else\lampjesbits#2\relax\fi}
+
+% --------------------------------------------------------------------------
+% het programma op de pc: menu's en knoppen zoals ze op het scherm staan
+%   \menu{File}{Save}   \knop{Write ROM}
+% --------------------------------------------------------------------------
+\newcommand\menu[2]{\textbf{#1}\,\textgreater\,\textbf{#2}}
+\newcommand\knop[1]{\textbf{#1}}
+\newcommand\veld[1]{\emph{#1}}
+
+% --------------------------------------------------------------------------
+% DIP-schakelaar van een MULTIROM-cartridge in SLOT 1:
+%   \dip{00100}   een teken per schakelaar, schakelaar 1 links;
+%                 1 = schuifje omhoog (zwart boven), 0 = omlaag
+% --------------------------------------------------------------------------
+\newcount\dipn
+\newcommand\dip[2][1]{%
+  \begin{tikzpicture}[x=1mm, y=1mm, scale=#1, every node/.style={inner sep=0pt}]
+    \global\dipn=0
+    \dipbits{#2}
+    \draw[line width=0.7pt, rounded corners=0.5mm] (0,0) rectangle (3.6*\the\dipn+1.3,10);
+  \end{tikzpicture}}
+\def\dipbits#1{\dipbit#1\relax}
+\def\dipbit#1#2\relax{%
+  \global\advance\dipn by 1
+  \pgfmathsetmacro\x{1.9+3.6*(\the\dipn-1)}
+  \draw[line width=0.4pt, fill=white] (\x,2.2) rectangle ++(2.4,5.6);
+  \node[font=\sffamily\fontsize{4}{4}\selectfont] at (\x+1.2,1.1) {\the\dipn};
+  \ifnum#1=1 \fill (\x+0.3,5.1) rectangle ++(1.8,2.4);
+  \else      \fill (\x+0.3,2.5) rectangle ++(1.8,2.4);\fi
+  \ifx\relax#2\relax\else\dipbit#2\relax\fi}
+
+% --------------------------------------------------------------------------
+% tekeningen met aanwijzingen
+%   \begin{tekening}{breedte}{bestand}  ...  \end{tekening}
+% De coordinaten (0,0)-(1,1) beslaan de afbeelding; de ankerpunten van de
+% onderdelen komen uit img/<bestand>-anchors.tex (render/render.py schrijft
+% ze voor img/renders/*). <bestand> is een pad onder img/, zonder extensie.
+% --------------------------------------------------------------------------
+\tikzset{
+  aanwijsnummer/.style={circle, draw, line width=0.7pt, fill=white, inner sep=0pt,
+    minimum size=4.6mm, font=\sffamily\bfseries\footnotesize},
+  aanwijslijn/.style={line width=0.45pt},
+  aanwijstekst/.style={font=\sffamily\scriptsize, align=left, inner sep=1pt,
+    text width=36mm},
+  pijl/.style={line width=1.4pt, -{Triangle[length=2.6mm, width=2.4mm]}},
+}
+\newenvironment{tekening}[2]{%
+  \begin{tikzpicture}
+  \node[anchor=south west, inner sep=0pt] (img) at (0,0)
+    {\includegraphics[width=#1]{img/#2}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+  \IfFileExists{img/#2-anchors.tex}{\input{img/#2-anchors.tex}}{}}
+ {\end{scope}\end{tikzpicture}}
+% punt op het onderdeel
+\newcommand\ankerpunt[1]{\fill (#1) circle[radius=0.75pt];}
+% \aanwijzing{anker}{nummer}{positie van het nummer}
+\newcommand\aanwijzing[3]{%
+  \draw[aanwijslijn] (#1) -- #3; \ankerpunt{#1}
+  \node[aanwijsnummer] at #3 {#2};}
+% tekst links of rechts van de afbeelding, met lijnen naar een of meer ankers
+%   \tekstlinks{y}{anker,anker}{tekst}   \tekstrechts{y}{anker}{tekst}
+\newcommand\tekstlinks[3]{%
+  \node[aanwijstekst, align=right, anchor=east] (t) at (-0.025,#1) {#3};
+  \foreach \a in {#2} {\draw[aanwijslijn] (t.east) -- (\a); \ankerpunt{\a}}}
+\newcommand\tekstrechts[3]{%
+  \node[aanwijstekst, anchor=west] (t) at (1.025,#1) {#3};
+  \foreach \a in {#2} {\draw[aanwijslijn] (t.west) -- (\a); \ankerpunt{\a}}}
+% legenda-item met hetzelfde nummer als in de tekening
+\newcommand\legendanummer[1]{%
+  \tikz[baseline=(n.base)]\node[aanwijsnummer](n){#1};}
+\newlist{legenda}{description}{1}
+\setlist[legenda]{leftmargin=7mm, labelindent=0pt, labelwidth=5mm, labelsep=2mm,
+  itemsep=1pt, font=\normalfont, format=\protect\legendanummer}
+
+% groot stapnummer, zoals in een montagehandleiding
+\newcommand\stapnummer[1]{{\kopletter\fontsize{30}{30}\selectfont #1}}
+% onderdelenlijst: aantal + naam
+\newcommand\aantal[1]{{\kopletter\large #1\,\texttimes}}
+
+\endinput

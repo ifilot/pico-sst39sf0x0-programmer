@@ -1,0 +1,41 @@
+\section{Technische gegevens}
+\label{sec:technisch}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\columnwidth}{@{}>{\bfseries\raggedright}p{23mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Chips        & SST39SF010, SST39SF020 en SST39SF040; DIP-32, met adapter ook
+               PLCC-32 \\
+Processor    & Raspberry Pi Pico (RP2040) of Pico\,2 (RP2350) \\
+Aansluiting  & micro-USB; seriële poort (USB CDC) \\
+USB-nummer   & \texttt{2E8A:000A} of \texttt{2E8A:0009} \\
+Voeding      & 5\,V uit de USB-aansluiting \\
+Signalen     & 3,3\,V (Pico) en 5\,V (chip), aangepast met 24 BSS138's \\
+Adres        & drie 74HC573's, 19 bits in gebruik \\
+Eenheden     & sector 4\,KiB, bank 16\,KiB \\
+Controle     & CRC-16 per sector; daarna alles teruglezen en vergelijken \\
+Programma    & \programma{} \gui, Windows (64-bits) \\
+Firmware     & \firmware; minstens 1.3.0 \\
+Behuizing    & 108 \texttimes{} 61 \texttimes{} 17\,mm, 3D-geprint, vier
+               M3-schroeven \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Zelf opdrachten sturen}
+De programmer luistert naar opdrachten van acht tekens op de seriële poort. U
+kunt hem dus ook met een eigen programma bedienen. De lijst met opdrachten
+staat in \bestand{firmware/README.md} van het project. Er is ook een
+programma voor de opdrachtregel.
+
+\subsection{Meer informatie}
+{\footnotesize\raggedright
+\begin{tabular}{@{}l@{\hspace{2mm}}l@{}}
+Programmer   & \href{https://github.com/ifilot/pico-sst39sf0x0-programmer}{\texttt{github.com/ifilot/}} \\
+             & \href{https://github.com/ifilot/pico-sst39sf0x0-programmer}{\texttt{\quad pico-sst39sf0x0-programmer}} \\
+Opdrachtregel & \webadres{github.com/ifilot/pico-flasher-cli} \\
+Cartridges   & \webadres{github.com/ifilot/p2000t-cartridges} \\
+ROM's        & \webadres{github.com/ifilot/p2000t-rompacks} \\
+\pc          & \webadres{www.philips-p2000t.nl} \\
+\end{tabular}\par}

@@ -1,0 +1,49 @@
+\section{Een chip plaatsen}
+\label{sec:chip}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.47\columnwidth}{renders/chip-open}
+  \draw[pijl] (1.03,0.88) -- (1.03,0.50);
+  \aanwijzing{lever}{1}{(0.03,0.80)}
+  \aanwijzing{chip}{2}{(0.50,1.10)}
+\end{tekening}\hfill
+\begin{tekening}{0.47\columnwidth}{renders/chip-dicht}
+  \aanwijzing{notch}{2}{(0.14,1.00)}
+  \aanwijzing{lever}{3}{(0.06,0.02)}
+\end{tekening}
+\caption{Links: hendel omhoog, chip erin. Rechts: hendel omlaag, de chip zit
+vast.}
+\label{fig:chip}
+\end{figure}
+
+\begin{stappen}
+  \item Controleer of beide lampjes uit zijn. Zet de \textbf{hendel recht
+        omhoog}. De voet is nu open.
+  \item Leg de chip in de voet, met de \textbf{inkeping naar links}, naar de
+        hendel. Alle 32 pootjes vallen zonder kracht in de gaatjes.
+  \item Duw de \textbf{hendel helemaal omlaag}. De chip zit nu vast.
+  \item Klik in het programma op \knop{Identify chip}. Boven de knoppen
+        verschijnt het type, bijvoorbeeld \scherm{ROM chip: SST39SF040}. Nu
+        werken ook de andere knoppen.
+\end{stappen}
+
+Om de chip uit te nemen, zet u de hendel omhoog en tilt u de chip eruit.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Chip} & \textbf{Grootte} & \textbf{Banken van 16\,KiB} \\
+\midrule
+SST39SF010 & 128\,KiB & 8 (0--7) \\
+SST39SF020 & 256\,KiB & 16 (0--15) \\
+SST39SF040 & 512\,KiB & 32 (0--31) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}
+Klik na het wisselen van een chip altijd weer op \knop{Identify chip}. Dan weet
+u zeker dat hij goed contact maakt, en kent het programma de juiste grootte.
+\end{tip}

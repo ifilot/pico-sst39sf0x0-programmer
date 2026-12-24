@@ -1,0 +1,62 @@
+\section{Inleiding}
+\label{sec:inleiding}
+
+De \textbf{PICO Flasher} leest, wist en schrijft flashchips van het type
+\textbf{SST39SF0x0}. Dat zijn de geheugenchips die in veel zelfgemaakte
+cartridges voor de Philips \pc{} zitten. De programmer werkt met een Raspberry
+Pi Pico en krijgt zijn stroom en gegevens via één USB-kabel.
+
+U bedient hem met het programma \textbf{\programma} op uw pc. Daarmee
+zet u een bestand op de chip, bewaart u de inhoud van een chip als bestand, of
+kiest u een kant-en-klare ROM uit een lijst. Met een adapter leest u ook hele
+\pc-cartridges uit (\cref{sec:slot1}).
+
+U kunt elk bestand op de chip zetten. De programmer is dus niet alleen
+geschikt voor de \pc.
+
+\subsection{Wat heeft u nodig?}
+\begin{itemize}
+  \item de PICO Flasher;
+  \item een USB-kabel met een micro-USB-stekker die ook \emph{gegevens}
+        doorgeeft. Een kabel die alleen oplaadt, werkt niet;
+  \item een pc met Windows en het programma \programma{}
+        (\cref{sec:verbinden});
+  \item een SST39SF010, SST39SF020 of SST39SF040 in een DIP-32-behuizing;
+  \item voor chips in een PLCC-32-behuizing: de PLCC32-adapter
+        (\cref{sec:plcc});
+  \item om \pc-cartridges uit te lezen: de SLOT1-adapter
+        (\cref{sec:slot1}).
+\end{itemize}
+
+\subsection{Zo werkt het}
+\begin{center}
+\begin{minipage}[c]{25mm}
+\begin{tekening}{25mm}{renders/chip-open}
+  \draw[pijl, line width=1pt] (1.04,0.86) -- (1.04,0.52);
+  \node[aanwijsnummer] at (0.08,0.96) {1};
+\end{tekening}
+\end{minipage}\hfill
+\begin{minipage}[c]{23mm}
+\begin{tekening}{23mm}{renders/picto-pc}
+  \node[aanwijsnummer] at (0.08,0.96) {2};
+\end{tekening}
+\end{minipage}\hfill
+\begin{minipage}[c]{25mm}
+\begin{tekening}{25mm}{renders/picto-programmer}
+  \node[aanwijsnummer] at (0.08,0.96) {3};
+\end{tekening}
+\end{minipage}
+\end{center}
+\begin{legenda}
+  \item[1] Leg de chip in de voet en zet hem vast met de hendel.
+  \item[2] Maak in het programma verbinding, controleer de chip en open een
+           bestand.
+  \item[3] Klik op \knop{Write ROM} of \knop{Write ROM to bank}. Het
+           programma schrijft de chip en controleert het resultaat.
+\end{legenda}
+
+\subsection{Leeswijzer}
+Lees vóór het eerste gebruik \cref{sec:veiligheid}. Daarna volgen het
+verbinden met de pc (\cref{sec:verbinden}), het plaatsen van een chip
+(\cref{sec:chip}) en het lezen en schrijven (\cref{sec:gebruik}). Alles over
+cartridges voor de \pc{} staat in \cref{sec:cartridges}.

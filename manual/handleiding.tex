@@ -1,0 +1,36 @@
+% SPDX-FileCopyrightText: 2026 Ivo Filot <ivo@ivofilot.nl>
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Handleiding van de PICO Flasher, de programmer voor SST39SF0x0-chips, met
+% het programma PICO SST39sf0x0 Programmer voor de pc.
+%
+% Bouwen (LuaLaTeX):  latexmk        -> build/handleiding.pdf
+% Tekeningen:          python3 render/render.py   (zie README.md)
+% Schermafbeeldingen:  python3 render/schermen.py
+\documentclass[a4paper, 10pt, twoside, twocolumn]{article}
+\usepackage{stijl/handleiding}
+
+\newcommand\versie{1.0}
+\newcommand\gui{1.10.1}
+\newcommand\firmware{1.6.0}
+
+\hypersetup{pdftitle={PICO Flasher -- Handleiding},
+            pdfauthor={Ivo Filot}, pdflang={nl}}
+
+\begin{document}
+
+\input{hoofdstukken/00-omslag}
+
+\input{hoofdstukken/01-inleiding}
+\input{hoofdstukken/02-overzicht}
+\input{hoofdstukken/03-veiligheid}
+\input{hoofdstukken/04-verbinden}
+\input{hoofdstukken/05-chip}
+\input{hoofdstukken/06-gebruik}
+\input{hoofdstukken/07-cartridges}
+\input{hoofdstukken/08-firmware}
+\input{hoofdstukken/09-problemen}
+\input{hoofdstukken/10-technisch}
+\input{hoofdstukken/11-colofon}
+
+\end{document}

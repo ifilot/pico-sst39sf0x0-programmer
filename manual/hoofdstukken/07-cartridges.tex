@@ -1,0 +1,106 @@
+\section{Cartridges voor de \pc}
+\label{sec:cartridges}
+
+\subsection{De DIP-schakelaar}
+\label{sec:dip}
+Een cartridge met meer programma's heeft een DIP-schakelaar waarmee u de bank
+kiest. Elke schakelaar heeft een waarde. Tel de waarden op van de schakelaars
+die op~1 staan: dat is het nummer van de bank.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+\textbf{Schakelaar} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+\midrule
+\textbf{MULTIROM}, 32 programma's: van links naar rechts, omhoog is~1 & 16 & 8 & 4 & 2 & 1 \\
+\textbf{ZIF-cartridge}: van boven naar beneden, ingedrukt is~1 & 1 & 2 & 4 & 8 & 16 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Bank~5 is $4+1$. Op de MULTIROM is dat
+\raisebox{-1.6mm}{\dip[0.62]{00101}}; op de ZIF-cartridge drukt u de eerste en
+de derde schakelaar van boven in. Verander de stand alleen als de computer uit
+staat.
+
+De ZIF-cartridge heeft dezelfde soort voet als de programmer: u zet de chip
+zonder gereedschap over.
+
+\begin{tip}
+De \emph{Programmable MULTIROM Cartridge} heeft een eigen USB-aansluiting. Die
+schrijft u zonder deze programmer, met P2000T Cartridge Studio.
+\end{tip}
+
+\subsection{Chips in PLCC-32}
+\label{sec:plcc}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.70\columnwidth}{renders/plcc-adapter}
+  \aanwijzing{board}{1}{(0.10,0.80)}
+  \aanwijzing{plcc}{2}{(0.62,1.02)}
+\end{tekening}
+\caption{De PLCC32-adapter in de programmer. De PLCC-voet steekt aan de
+rechterkant uit.}
+\label{fig:plcc}
+\end{figure}
+
+In de MULTIROM zit de chip als klein vierkant blokje, in een
+\emph{PLCC-32}-behuizing. Daarvoor is de PLCC32-adapter
+\legendanummer{1}.
+\begin{stappen}
+  \item Trek de USB-kabel los en zet de hendel omhoog.
+  \item Zet de adapter in de voet, met de \textbf{PLCC-voet naar rechts}, van
+        de hendel af. Duw de hendel omlaag.
+  \item Druk de chip recht in de PLCC-voet \legendanummer{2}. De
+        \textbf{schuine hoek} van de chip hoort bij de schuine hoek van de voet.
+  \item Sluit de USB-kabel aan en klik op \knop{Scan} en
+        \knop{Identify chip}. Vanaf hier werkt alles als bij een gewone chip.
+\end{stappen}
+
+Haal de chip met een PLCC-trekker uit de voet, nooit met een
+schroevendraaier.
+
+\subsection{Een cartridge uitlezen}
+\label{sec:slot1}
+
+\begin{figure}[h]
+\centering
+\begin{tekening}{0.47\columnwidth}{renders/slot1-adapter}
+  \aanwijzing{connector}{1}{(0.38,1.02)}
+\end{tekening}\hfill
+\begin{tekening}{0.47\columnwidth}{renders/slot1-cartridge}
+  \aanwijzing{front}{2}{(0.90,0.94)}
+\end{tekening}
+\caption{Links de SLOT1-adapter in de voet, rechts met een cartridge erin. De
+voorkant van de cartridge wijst naar u toe.}
+\label{fig:slot1}
+\end{figure}
+
+Met de SLOT1-adapter leest u een cartridge voor \sleuf{1} uit zonder hem open te
+maken.
+
+\begin{stappen}
+  \item Trek de USB-kabel los. Haal de chip uit de voet en zet de hendel
+        omhoog.
+  \item Zet de adapter in de voet, met het opschrift \mbox{\textbf{B-SIDE}} naar u toe.
+        Hij steekt links over de rand van de programmer. Duw de hendel omlaag.
+  \item Steek de cartridge recht in de connector \legendanummer{1}, met de
+        \textbf{voorkant naar u toe} \legendanummer{2}, en duw hem voorzichtig
+        aan.
+  \item Sluit de USB-kabel aan en klik op \knop{Scan}. \knop{Identify chip} is
+        hier niet nodig.
+  \item Klik op \knop{Read P2000T Cartridge} en bevestig met \knop{Yes}. De
+        inhoud, 16\,KiB, staat bijna meteen in het venster.
+  \item Bewaar de inhoud met \menu{File}{Save}.
+\end{stappen}
+
+\begin{tip}
+De cartridge zit stevig vast. Trek eerst de USB-kabel los, zet de hendel omhoog
+en neem de adapter met cartridge uit de voet. Houd de adapter bij de uiteinden
+vast en wrik de cartridge voorzichtig heen en weer.
+\end{tip}
+
+De adapter is alleen om te lezen. Van een cartridge met een DIP-schakelaar leest
+u de bank die is ingesteld.

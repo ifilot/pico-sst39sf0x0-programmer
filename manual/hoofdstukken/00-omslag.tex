@@ -1,0 +1,32 @@
+% Omslag: een pagina over de volle breedte
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{-6mm}
+{\raggedright
+ {\dunletter\fontsize{30}{32}\selectfont PICO}\\[1mm]
+ {\kopletter\bfseries\fontsize{64}{60}\selectfont FLASHER}\\[2mm]
+ {\dunletter\fontsize{30}{32}\selectfont PROGRAMMER}\par}
+\vspace{4mm}
+\rule{\textwidth}{1.2pt}\\[1mm]
+{\large Voor \textbf{SST39SF010}, \textbf{SST39SF020} en \textbf{SST39SF040}\hfill \textbf{USB}}
+
+\vfill
+\begin{center}
+\includegraphics[width=0.92\textwidth]{img/renders/omslag}
+\end{center}
+\vfill
+
+{\small\lampjes{10}\enspace ROM-chips lezen, wissen en schrijven, en cartridges van de
+Philips P2000T uitlezen}
+
+\vspace{6mm}
+\rule{\textwidth}{1.2pt}\\[1mm]
+{\kopletter\Large Handleiding}\hfill{\large Nederlands\enspace·\enspace versie \versie}
+\end{titlepage}
+
+% binnenzijde: inhoud
+{\small
+\renewcommand\contentsname{Inhoud}
+\setcounter{tocdepth}{1}
+\tableofcontents\thispagestyle{fancy}}
+\vspace{2mm}
