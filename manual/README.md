@@ -15,7 +15,7 @@ You need TeX Live with LuaLaTeX and `latexmk`. The Noto Sans fonts ship with TeX
 make            # or: latexmk
 ```
 
-The PDF is written to `build/handleiding.pdf`. The `build/` folder is not tracked by git.
+The PDF is written to `build/handleiding.pdf`. The `build/` folder is not tracked by git. GitHub Actions also builds the PDF on every push, and attaches it to each release as `pico-sst39sf0x0-programmer-handleiding.pdf`.
 
 ## Layout
 
